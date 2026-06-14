@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a0a0a;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* BAS butonu */
+  .btn-bas {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #ff2d55, #ff6b8a);
+    border: none;
+    padding: 30px 80px;
+    border-radius: 60px;
+    cursor: pointer;
+    box-shadow: 0 0 40px rgba(255, 45, 85, 0.5), 0 0 80px rgba(255, 45, 85, 0.2);
+    animation: pulse 1.8s ease-in-out infinite;
+    transition: transform 0.2s;
+    z-index: 10;
+    position: relative;
+    letter-spacing: 6px;
+  }
+  .btn-bas:hover { transform: scale(1.08); }
+  .btn-bas:active { transform: scale(0.95); }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 40px rgba(255,45,85,0.5), 0 0 80px rgba(255,45,85,0.2); }
+    50% { box-shadow: 0 0 60px rgba(255,45,85,0.8), 0 0 120px rgba(255,45,85,0.4); }
+  }
+
+  /* Mesaj */
+  .message {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+  }
+  .message.show { opacity: 1; }
+  .message h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 7vw, 5rem);
+    color: #fff;
+    text-shadow: 0 0 30px rgba(255,45,85,0.8), 0 0 60px rgba(255,45,85,0.4);
+    line-height: 1.4;
+  }
+
+  /* Kalpler */
+  .heart {
+    position: fixed;
+    font-size: 30px;
+    animation: floatUp linear forwards;
+    z-index: 5;
+    pointer-events: auto;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* Patlama parçacıkları */
+  .burst-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 30;
+    font-size: 18px;
+    animation: burstOut 0.8s ease-out forwards;
+  }
+  .burst-word {
+    position: fixed;
+    pointer-events: none;
+    z-index: 31;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1rem, 3vw, 1.6rem);
+    color: #fff;
+    text-shadow: 0 0 15px rgba(255,45,85,0.9);
+    animation: wordPop 1.4s ease-out forwards;
+    white-space: nowrap;
+  }
+  @keyframes burstOut {
+    0% { opacity: 1; transform: translate(0,0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--bx), var(--by)) scale(0.3); }
+  }
+  @keyframes wordPop {
+    0% { opacity: 0; transform: translateY(0) scale(0.3); }
+    20% { opacity: 1; transform: translateY(-10px) scale(1.2); }
+    100% { opacity: 0; transform: translateY(-60px) scale(0.8); }
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+    50% { opacity: 1; transform: translateY(-40vh) rotate(20deg) scale(1.3); }
+    100% { opacity: 0; transform: translateY(-90vh) rotate(-15deg) scale(0.6); }
+  }
+
+  @keyframes bigEntrance {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  }
+
+  .big-heart {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 15rem;
+    z-index: 15;
+    animation: bigEntrance 1.2s ease-out forwards;
+    pointer-events: none;
+    filter: drop-shadow(0 0 40px rgba(255,45,85,0.6));
+  }
+
+  /* Arka plan parçacıkları */
+  .bg-hearts {
+    position: fixed; inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .bg-heart {
+    position: absolute;
+    opacity: 0;
+    animation: bgFloat linear infinite;
+  }
+  @keyframes bgFloat {
+    0% { opacity: 0; transform: translateY(100vh) rotate(0deg); }
+    10% { opacity: 0.3; }
+    90% { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(-10vh) rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<button class="btn-bas" id="btnBas">BAS</button>
+<div class="message" id="message">
+  <h1>Seni Çok Seviyorum<br>Prensesim ❤️</h1>
+</div>
+<div class="bg-hearts" id="bgHearts"></div>
+
+<script>
+const btn = document.getElementById('btnBas');
+const msg = document.getElementById('message');
+const bgHearts = document.getElementById('bgHearts');
+const heartEmojis = ['❤️','💖','💕','💗','💓','💝','💘','🩷','♥️','💞'];
+const loveWords = ['Aşkım','Birtanem','Yavrum','Güzelim','Canım','Hayatım','Tatlım','Prensesim','Bebeğim','Meleğim','Herşeyim','Biricik Aşkım','Gözlerim','Sevgilim','Ruhum'];
+
+let clicked = false;
+
+btn.addEventListener('click', () => {
+  if (clicked) return;
+  clicked = true;
+
+  // Butonu kaldır
+  btn.style.transition = 'opacity 0.5s, transform 0.5s';
+  btn.style.opacity = '0';
+  btn.style.transform = 'scale(0.5)';
+  setTimeout(() => btn.remove(), 500);
+
+  // Büyük kalp
+  const big = document.createElement('div');
+  big.className = 'big-heart';
+  big.textContent = '❤️';
+  document.body.appendChild(big);
+
+  // Kalp patlaması
+  for (let i = 0; i < 80; i++) {
+    setTimeout(() => spawnHeart(), i * 50);
+  }
+
+  // Sürekli kalp yağmuru
+  setInterval(() => {
+    for (let i = 0; i < 3; i++) spawnHeart();
+  }, 200);
+
+  // Mesajı göster
+  setTimeout(() => {
+    big.style.transition = 'opacity 1s';
+    big.style.opacity = '0';
+    setTimeout(() => big.remove(), 1000);
+    msg.classList.add('show');
+  }, 2000);
+
+  // Arka plan kalpleri
+  startBgHearts();
+});
+
+function spawnHeart() {
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+  h.style.left = Math.random() * 100 + 'vw';
+  h.style.bottom = '-50px';
+  h.style.fontSize = (20 + Math.random() * 35) + 'px';
+  h.style.animationDuration = (3 + Math.random() * 4) + 's';
+  document.body.appendChild(h);
+  h.addEventListener('animationend', () => h.remove());
+
+  // Dokunma/tıklama ile patlama
+  const burst = (e) => {
+    e.stopPropagation();
+    const rect = h.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    h.remove();
+
+    // Mini kalp parçacıkları
+    for (let j = 0; j < 8; j++) {
+      const p = document.createElement('div');
+      p.className = 'burst-particle';
+      p.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      const angle = (j / 8) * Math.PI * 2;
+      const dist = 40 + Math.random() * 60;
+      p.style.left = cx + 'px';
+      p.style.top = cy + 'px';
+      p.style.setProperty('--bx', Math.cos(angle) * dist + 'px');
+      p.style.setProperty('--by', Math.sin(angle) * dist + 'px');
+      document.body.appendChild(p);
+      p.addEventListener('animationend', () => p.remove());
+    }
+
+    // Sevgi kelimesi
+    const w = document.createElement('div');
+    w.className = 'burst-word';
+    w.textContent = loveWords[Math.floor(Math.random() * loveWords.length)];
+    w.style.left = cx + 'px';
+    w.style.top = (cy - 20) + 'px';
+    w.style.transform = 'translateX(-50%)';
+    document.body.appendChild(w);
+    w.addEventListener('animationend', () => w.remove());
+  };
+
+  h.addEventListener('click', burst);
+  h.addEventListener('touchstart', burst, { passive: false });
+}
+
+function startBgHearts() {
+  for (let i = 0; i < 20; i++) {
+    const s = document.createElement('div');
+    s.className = 'bg-heart';
+    s.textContent = '♥';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.fontSize = (10 + Math.random() * 20) + 'px';
+    s.style.color = `hsl(${340 + Math.random()*20}, 100%, ${60+Math.random()*20}%)`;
+    s.style.animationDuration = (6 + Math.random() * 10) + 's';
+    s.style.animationDelay = Math.random() * 8 + 's';
+    bgHearts.appendChild(s);
+  }
+}
+</script>
+</body>
+</html>
